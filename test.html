@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                /*overflow: hidden;*/
+                margin: 0;
+                padding: 0;
+            }
+            * {
+                margin: 0;
+            }
+
+            .settings {
+                transform: translateX(-100%);
+                /*transform: translateX(0);*/
+                width: 500px;
+                height: 100vh;
+                border-right: 5px black solid;
+                padding: 0 10px;
+                position: relative;
+                top: 0;
+                left: 0;
+                transition: 200ms;
+                @starting-style {
+                    transform: translateX(200px);
+                }
+            }
+            .settings h1 {
+                text-align: center;
+            }
+
+            .slider {
+                margin: 40px auto auto;
+                font-size: 30px;
+                display: flex;
+                align-items: center;
+                width: 100%;
+            }
+            .slider-ind {
+                font-size: 20px;
+                margin: auto 10px auto auto;
+                text-align: right;
+            }
+            input[type='range'] {
+                appearance: none;
+                width: 150px;
+                height: 5px;
+                background-color: black;
+                outline: none;
+                margin: auto 0;
+            }
+            input[type='range']::-webkit-slider-thumb {
+                appearance: none;
+                width: 10px;
+                height: 25px;
+                background: black;
+            }
+            .checkbox {
+                margin: 40px auto auto;
+                font-size: 30px;
+                display: flex;
+                align-items: center;
+                width: 100%;
+            }
+            input[type='checkbox'] {
+                appearance: none;
+                height: 25px;
+                width: 25px;
+                background: black;
+                margin: auto 0 auto auto;
+                display: flex;
+                align-items: center;
+                outline: none;
+            }
+            input[type='checkbox']:after {
+                content: '';
+                width: 5px;
+                height: 10px;
+                margin: 4px auto auto;
+                border: solid white;
+                border-width: 0 3px 3px 0;
+                transform: rotate(45deg);
+                display: none;
+            }
+            input[type='checkbox']:checked:after {
+                display: block;
+            }
+
+            button {
+                font-size: 3em;
+                position: absolute;
+                left: 100%;
+                top: 0;
+                transform: translate(10px, 10px);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="settings" id="settings">
+            <button id="setting-btn">⚙</button>
+
+            <h1>Settings</h1>
+            <div class="slider">
+                <label for="volume-slider">Volume:</label>
+                <label for="volume-slider" id="volume-ind" class="slider-ind">100</label>
+                <input type="range" min="0" max="100" value="100" id="volume-slider" />
+            </div>
+            <div class="slider">
+                <label for="music-slider">Music:</label>
+                <label for="music-slider" id="music-ind" class="slider-ind">50</label>
+                <input type="range" min="0" max="100" value="50" id="music-slider" />
+            </div>
+            <div class="checkbox">
+                <label for="fs-checkbox">Fullscreen:</label>
+                <input type="checkbox" min="1" max="100" value="50" id="fs-checkbox" />
+            </div>
+        </div>
+
+        <script>
+            document.querySelectorAll('.slider').forEach((item) => {
+                item.oninput = () => {
+                    let val;
+                    item.querySelectorAll("input[type='range']").forEach((t) => {
+                        val = t.value;
+                    });
+                    item.querySelectorAll('.slider-ind').forEach((t) => {
+                        t.textContent = val;
+                    });
+                };
+            });
+
+            let setting = false;
+            document.getElementById('setting-btn').onclick = () => {
+                if (!setting) {
+                    document.getElementById('settings').style.transform = 'translateX(0)';
+                    setting = true;
+                } else {
+                    document.getElementById('settings').style.transform =
+                        'translateX(-100%)';
+                    setting = false;
+                }
+            };
+        </script>
+    </body>
+</html>
